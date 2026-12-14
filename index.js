@@ -23,8 +23,8 @@ tool('check_pc','Check a VODKA PC profile against the Vodka GTA v53 guide. Use R
   if(!avx2)return result('cpu_blocked','Verify CPU support for AVX2 before tuning graphics.','requirements')
   if(gpu==='intel')return result('unsupported_gpu','Intel Arc and integrated GPUs are outside the tested path.','requirements')
   if(vramGB<8)return result('low_vram','8 GB is a suggested starting point. Expect higher stutter or crash risk below it.','requirements')
-  return result(amd||linux?'experimental':'baseline',
-    'Start with Series S at 1080p. Keep hardware RT enabled. '+
+  return result(amd||linux?'experimental':vramGB===8?'baseline':'primary',
+    (vramGB>8&&!amd?'Start with Series S. Higher presets can exceed 10–13 GB VRAM. ':'Start with Series S at 1080p. ')+'Keep hardware RT enabled. '+
     (amd?'Use FSR with frame generation and NVIDIA features off. Radeon support is experimental.':'Use DLSS Quality and Reflex.')+
     (linux?' Linux Proton is experimental.':''),
     amd||linux?'amd-linux-guide':'settings')

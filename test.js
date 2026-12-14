@@ -11,7 +11,7 @@ test('MCP client can query all hardware combinations, find guides and reject inv
  const call=async(name,args)=>{const r=await client.callTool({name,arguments:args});assert(!r.isError);return JSON.parse(r.content[0].text)}
  for(const gpu of ['rtx','rdna2+','intel']) for(const vramGB of [6,8,12,16]) for(const avx2 of [true,false]) for(const os of ['windows','linux']){
  const r=await call('check_pc',{gpu,vramGB,avx2,os})
- assert.equal(r.state,!avx2?'cpu_blocked':gpu==='intel'?'unsupported_gpu':vramGB<8?'low_vram':gpu==='rdna2+'||os==='linux'?'experimental':'baseline')
+ assert.equal(r.state,!avx2?'cpu_blocked':gpu==='intel'?'unsupported_gpu':vramGB<8?'low_vram':gpu==='rdna2+'||os==='linux'?'experimental':vramGB===8?'baseline':'primary')
  if(avx2&&gpu==='rdna2+'&&vramGB>=8)assert.match(r.advice,/FSR/)
  }
  assert.match((await call('gpu_guide',{model:'RTX 3060 Ti'})).url,/3060-ti$/)

@@ -34,3 +34,4 @@ Hardware rules are a static snapshot of the [v53 checker](https://vodkagta.com/#
 ## Verification
 
 Run npm ci --ignore-scripts followed by npm test. The integration test connects via the official MCP SDK using stdio. It covers 48 profiles, GPU disambiguation, diagnostic links, frame times and invalid inputs.
+Run npm run bundle to build and test the desktop bundle in dist/.

@@ -12,7 +12,8 @@
   "node": ">=22"
  },
  "scripts": {
-  "test": "node --test test.js"
+  "test": "node --test test.js",
+  "bundle": "node bundle.js"
  },
  "dependencies": {
   "@modelcontextprotocol/sdk": "1.32.2",
