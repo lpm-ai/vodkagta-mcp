@@ -1,0 +1,25 @@
+{
+ "name": "vodkagta-mcp",
+ "version": "1.0.0",
+ "type": "module",
+ "private": true,
+ "description": "Local VODKA hardware checks, GPU guide lookup and troubleshooting for GTA VI on PC",
+ "homepage": "https://vodkagta.com/",
+ "bin": {
+  "vodkagta-mcp": "index.js"
+ },
+ "engines": {
+  "node": ">=22"
+ },
+ "scripts": {
+  "test": "node --test test.js"
+ },
+ "dependencies": {
+  "@modelcontextprotocol/sdk": "1.32.2",
+  "zod": "4.6.7"
+ },
+ "devDependencies": {
+  "@anthropic-ai/mcpb": "2.1.2",
+  "esbuild": "0.28.2"
+ }
+}

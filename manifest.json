@@ -1,0 +1,7 @@
+{
+ "manifest_version":"0.3","name":"vodkagta-mcp","display_name":"Vodka GTA","version":"1.0.0",
+ "description":"Check VODKA hardware, find GPU guides, troubleshoot stutter and summarize frame times locally.",
+ "author":{"name":"Vodka GTA","url":"https://vodkagta.com/"},
+ "server":{"type":"node","entry_point":"server.cjs","mcp_config":{"command":"node","args":["${__dirname}/server.cjs"]}},
+ "tools":[{"name":"check_pc","description":"Check a PC profile"},{"name":"gpu_guide","description":"Find a GPU guide"},{"name":"troubleshoot","description":"Diagnose one symptom"},{"name":"frame_times","description":"Summarize frame durations"}]
+}
