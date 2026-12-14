@@ -1,5 +1,7 @@
 # Vodka GTA MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-lpm-ai-vodkagta-mcp-bfb7aa6b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-lpm-ai-vodkagta-mcp-bfb7aa6b)
+
 An independent local Model Context Protocol server for [Vodka GTA](https://vodkagta.com/). Check PC hardware for the VODKA compatibility layer, look up graphics cards and diagnose frame pacing in GTA VI. No account, API keys, telemetry, downloads of game files or network calls by the server. The MCP client controls how chat inputs are handled.
 
 ## Install
