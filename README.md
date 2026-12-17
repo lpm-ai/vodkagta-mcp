@@ -30,7 +30,7 @@ Add to your MCP config file (`.mcp.json` / `claude_desktop_config.json`):
 ```
 
 ### Desktop bundle (MCPB)
-Download [vodkagta.mcpb](https://github.com/lpm-ai/vodkagta-mcp/releases/download/v1.1.0/vodkagta.mcpb) from GitHub Releases and open it in an MCPB-compatible desktop client.
+Download [vodkagta.mcpb](https://github.com/lpm-ai/vodkagta-mcp/releases/download/v1.1.1/vodkagta.mcpb) from GitHub Releases and open it in an MCPB-compatible desktop client.
 
 > **GitHub fallback (zero clone):** `npx -y github:lpm-ai/vodkagta-mcp`
 

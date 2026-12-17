@@ -7,7 +7,7 @@ import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js'
 import {z} from 'zod'
 
 const root = 'https://vodkagta.com/'
-const version = '1.1.0'
+const version = '1.1.1'
 const snapshotRelease = {
   tag: 'v0.7.7',
   publishedAt: '2026-12-17T02:01:35Z',

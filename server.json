@@ -8,12 +8,21 @@
     "source": "github"
   },
   "websiteUrl": "https://vodkagta.com/tools/mcp-server",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "packages": [
     {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "vodkagta-mcp",
+      "version": "1.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    },
+    {
       "registryType": "mcpb",
-      "identifier": "https://github.com/lpm-ai/vodkagta-mcp/releases/download/v1.1.0/vodkagta.mcpb",
-      "fileSha256": "c6d552d6b0765ec342b4916e45379601299ae3966477221373cc99e17087bf9f",
+      "identifier": "https://github.com/lpm-ai/vodkagta-mcp/releases/download/v1.1.1/vodkagta.mcpb",
+      "fileSha256": "401aee94efa73cebb53fb8d2cc6e871655fac9a08b32f95ab09bbb5359a8114c",
       "transport": {
         "type": "stdio"
       }

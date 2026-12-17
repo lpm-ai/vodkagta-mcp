@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "vodkagta-mcp",
   "display_name": "Vodka GTA",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Check VODKA hardware, look up 36 GPU guides, troubleshoot stutter/audio/saves, check latest releases, verify SHA-256 and summarize frame times.",
   "author": {
     "name": "Vodka GTA",
