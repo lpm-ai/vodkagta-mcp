@@ -1,37 +1,60 @@
 # Vodka GTA MCP
 
-An independent local Model Context Protocol server for [Vodka GTA](https://vodkagta.com/). Check PC hardware for the VODKA compatibility layer, look up graphics cards and diagnose frame pacing in GTA VI. No account, API keys, telemetry, downloads of game files or network calls by the server. The MCP client controls how chat inputs are handled.
+An independent local Model Context Protocol (MCP) server for [Vodka GTA](https://vodkagta.com/). Check PC hardware against VODKA `v0.7.7` rules, look up 36 verified GPU guides, diagnose audio/shader/input/save/trainer issues, verify local SHA-256 download hashes, check the latest upstream release, and summarize frame times.
 
-## Install
+No account, API keys, telemetry, or game files. Works with **Node.js 18+**.
 
-Download [vodkagta.mcpb](https://github.com/lpm-ai/vodkagta-mcp/releases/download/v1.0.0/vodkagta.mcpb) from GitHub Releases and open it in an MCPB-compatible desktop client. For a local stdio client, use Node.js 22 or later.
+## One-line install
 
-    git clone --branch v1.0.0 https://github.com/lpm-ai/vodkagta-mcp.git
-    cd vodkagta-mcp
-    npm ci --omit=dev --ignore-scripts
-
-Replace the example path with the full path to index.js, then restart your client.
-
-```json
-{"mcpServers":{"vodkagta":{"command":"node","args":["/absolute/path/vodkagta-mcp/index.js"]}}}
+### Claude Code
+```bash
+claude mcp add vodkagta -- npx -y vodkagta-mcp
 ```
 
-## Try it
+### Codex CLI
+```bash
+codex mcp add vodkagta -- npx -y vodkagta-mcp
+```
 
-Ask “I have an RX 6700 XT with 12 GB, AVX2 and Linux. What should I try first?” Expect an experimental Series S baseline with FSR, frame generation off and a link to the [AMD guide](https://vodkagta.com/amd-linux-guide).
+### Cursor / Windsurf / Claude Desktop / Antigravity
+Add to your MCP config file (`.mcp.json` / `claude_desktop_config.json`):
+```json
+{
+  "mcpServers": {
+    "vodkagta": {
+      "command": "npx",
+      "args": ["-y", "vodkagta-mcp"]
+    }
+  }
+}
+```
+
+### Desktop bundle (MCPB)
+Download [vodkagta.mcpb](https://github.com/lpm-ai/vodkagta-mcp/releases/download/v1.1.0/vodkagta.mcpb) from GitHub Releases and open it in an MCPB-compatible desktop client.
+
+> **GitHub fallback (zero clone):** `npx -y github:lpm-ai/vodkagta-mcp`
+
+## Tools (6 read-only)
 
 | Tool | Example arguments | Output |
 |---|---|---|
-| check_pc | {"gpu":"rdna2+","vramGB":12,"avx2":true,"os":"linux"} | First blocker or initial settings and guide. GPU families are rtx, rdna2+ and intel. OS is windows or linux. |
-| gpu_guide | {} | List 14 model keys, then pass a model such as {"model":"RTX 3060 Ti"} for an exact page. |
-| troubleshoot | {"issue":"shader_stutter"} | One diagnostic step. Other keys are driving_fps, launch, artifacts and controller. |
-| frame_times | {"milliseconds":[10,10,10,50]} | 50 FPS, P99 of 50 ms, zero frames strictly above 50 ms. Use 2–4096 consecutive samples. |
+| `check_pc` | `{"gpu":"rtx","vramGB":8,"avx2":true,"os":"windows"}` | Blocker or baseline settings (`v0.7.7` rules, 6 GB XeSS 2x FG & `vodka-rdna` tips) + guide link. |
+| `gpu_guide` | `{"model":"5080"}` or `{}` | Exact or fuzzy lookup across **36 verified GPU pages** (returns `suggestions` if ambiguous). |
+| `troubleshoot` | `{"issue":"audio"}` | Targeted fix & guide URL for `shader_stutter`, `driving_fps`, `launch`, `artifacts`, `controller`, `audio`, `saves_backup`, `trainer_mods`. |
+| `frame_times` | `{"milliseconds":[10,10,10,50]}` | Mean FPS, 1% low FPS, P99 ms, and hitch counts (`>50 ms`, `>100 ms`) for 2–4,096 samples. |
+| `latest_release` | `{}` | Checks the latest `skuza-oss/vodka` GitHub release (falls back to bundled `v0.7.7` snapshot if offline). |
+| `verify_sha256` | `{"filePath":"VODKA-Setup.exe","expectedSha256":"..."}` | Streams a local file to compute SHA-256 and optionally compares it against `SHA256SUMS.txt`. |
 
-## Scope
+## Privacy & scope
 
-Hardware rules are a static snapshot of the [v53 checker](https://vodkagta.com/#checker). They cannot inspect your PC or predict FPS. Check [upstream releases](https://github.com/skuza-oss/vodka/releases) for changes. This project is independent of Rockstar Games and the VODKA developers. It contains no game files, licenses or installer.
+- `check_pc`, `gpu_guide`, `troubleshoot`, `frame_times`, and `verify_sha256` run 100% locally with no network calls.
+- `latest_release` sends a single unauthenticated `GET` request to GitHub's public releases API (`skuza-oss/vodka`) and falls back offline automatically.
+- Independent of Rockstar Games, Take-Two Interactive, and the VODKA developers. Contains no game files, licenses, or installers.
 
-## Verification
+## Development & verification
 
-Run npm ci --ignore-scripts followed by npm test. The integration test connects via the official MCP SDK using stdio. It covers 48 profiles, GPU disambiguation, diagnostic links, frame times and invalid inputs.
-Run npm run bundle to build and test the desktop bundle in dist/.
+```bash
+npm ci --ignore-scripts
+npm test
+npm run bundle
+```

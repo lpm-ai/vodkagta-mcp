@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lpm-ai/vodkagta-mcp",
   "title": "Vodka GTA",
-  "description": "Check VODKA PC hardware, look up GPUs, troubleshoot stutter and summarize frame times locally.",
+  "description": "Check VODKA PC hardware, look up 36 GPU guides, troubleshoot stutter/audio/saves, check latest releases, verify SHA-256 and summarize frame times.",
   "repository": {
     "url": "https://github.com/lpm-ai/vodkagta-mcp",
     "source": "github"
   },
-  "websiteUrl": "https://vodkagta.com/",
-  "version": "1.0.0",
+  "websiteUrl": "https://vodkagta.com/tools/mcp-server",
+  "version": "1.1.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/lpm-ai/vodkagta-mcp/releases/download/v1.0.0/vodkagta.mcpb",
-      "fileSha256": "7274d5c3311e16d071f30a0a4633b3f63937145eb67fe514a034720c30f82b58",
+      "identifier": "https://github.com/lpm-ai/vodkagta-mcp/releases/download/v1.1.0/vodkagta.mcpb",
+      "fileSha256": "c6d552d6b0765ec342b4916e45379601299ae3966477221373cc99e17087bf9f",
       "transport": {
         "type": "stdio"
       }

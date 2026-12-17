@@ -1,26 +1,48 @@
 {
- "name": "vodkagta-mcp",
- "version": "1.0.0",
- "type": "module",
- "private": true,
- "description": "Local VODKA hardware checks, GPU guide lookup and troubleshooting for GTA VI on PC",
- "homepage": "https://vodkagta.com/",
- "bin": {
-  "vodkagta-mcp": "index.js"
- },
- "engines": {
-  "node": ">=22"
- },
- "scripts": {
-  "test": "node --test test.js",
-  "bundle": "node bundle.js"
- },
- "dependencies": {
-  "@modelcontextprotocol/sdk": "1.32.2",
-  "zod": "4.6.7"
- },
- "devDependencies": {
-  "@anthropic-ai/mcpb": "2.1.2",
-  "esbuild": "0.28.2"
- }
+  "name": "vodkagta-mcp",
+  "version": "1.1.0",
+  "mcpName": "io.github.lpm-ai/vodkagta-mcp",
+  "type": "module",
+  "license": "MIT",
+  "description": "Local VODKA hardware checks, GPU guides, troubleshooting, SHA-256 verification and frame-time analysis for GTA VI on PC",
+  "homepage": "https://vodkagta.com/tools/mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lpm-ai/vodkagta-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lpm-ai/vodkagta-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "vodka",
+    "gta-6",
+    "gta-vi",
+    "gpu",
+    "benchmark",
+    "sha256"
+  ],
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "bin": {
+    "vodkagta-mcp": "index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test.js",
+    "bundle": "node bundle.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "esbuild": "0.28.2"
+  }
 }

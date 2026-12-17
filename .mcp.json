@@ -1,1 +1,1 @@
-{"mcpServers":{"vodkagta":{"command":"node","args":["index.js"]}}}
+{"mcpServers":{"vodkagta":{"command":"npx","args":["-y","vodkagta-mcp"]}}}

@@ -1,7 +1,27 @@
 {
- "manifest_version":"0.3","name":"vodkagta-mcp","display_name":"Vodka GTA","version":"1.0.0",
- "description":"Check VODKA hardware, find GPU guides, troubleshoot stutter and summarize frame times locally.",
- "author":{"name":"Vodka GTA","url":"https://vodkagta.com/"},
- "server":{"type":"node","entry_point":"server.cjs","mcp_config":{"command":"node","args":["${__dirname}/server.cjs"]}},
- "tools":[{"name":"check_pc","description":"Check a PC profile"},{"name":"gpu_guide","description":"Find a GPU guide"},{"name":"troubleshoot","description":"Diagnose one symptom"},{"name":"frame_times","description":"Summarize frame durations"}]
+  "manifest_version": "0.3",
+  "name": "vodkagta-mcp",
+  "display_name": "Vodka GTA",
+  "version": "1.1.0",
+  "description": "Check VODKA hardware, look up 36 GPU guides, troubleshoot stutter/audio/saves, check latest releases, verify SHA-256 and summarize frame times.",
+  "author": {
+    "name": "Vodka GTA",
+    "url": "https://vodkagta.com/"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server.cjs"]
+    }
+  },
+  "tools": [
+    {"name": "check_pc", "description": "Check a PC profile against VODKA v0.7.7 rules"},
+    {"name": "gpu_guide", "description": "Find one of 36 GPU guides by exact or fuzzy model name"},
+    {"name": "troubleshoot", "description": "Diagnose shader, FPS, launch, artifact, controller, audio, save or trainer issues"},
+    {"name": "frame_times", "description": "Summarize frame durations with mean FPS, 1% low, P99 and hitch counts"},
+    {"name": "latest_release", "description": "Check the latest skuza-oss/vodka GitHub release (with offline snapshot fallback)"},
+    {"name": "verify_sha256", "description": "Compute and optionally verify the SHA-256 hash of a local VODKA download"}
+  ]
 }
