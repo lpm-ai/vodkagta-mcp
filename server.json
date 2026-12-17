@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lpm-ai/vodkagta-mcp",
   "title": "Vodka GTA",
-  "description": "Check VODKA PC hardware, look up 36 GPU guides, troubleshoot stutter/audio/saves, check latest releases, verify SHA-256 and summarize frame times.",
+  "description": "Check VODKA PC hardware, 36 GPU guides, SHA-256 hashes, latest releases and frame times.",
   "repository": {
     "url": "https://github.com/lpm-ai/vodkagta-mcp",
     "source": "github"
